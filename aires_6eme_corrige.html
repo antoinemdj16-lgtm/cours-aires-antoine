@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Les Aires - 6eme</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:      #09090f;
+  --s1:      #0f1019;
+  --s2:      #141522;
+  --border:  #1f2138;
+  --txt:     #eceef8;
+  --muted:   #5c6180;
+  --soft:    #9095b8;
+
+  --lime:    #a8ff6e;
+  --lime-d:  rgba(168,255,110,0.08);
+  --lime-b:  rgba(168,255,110,0.18);
+  --sky:     #5eb8ff;
+  --sky-d:   rgba(94,184,255,0.08);
+  --sky-b:   rgba(94,184,255,0.2);
+  --amber:   #ffbe3d;
+  --amber-d: rgba(255,190,61,0.08);
+  --amber-b: rgba(255,190,61,0.2);
+  --rose:    #ff6b8a;
+  --rose-d:  rgba(255,107,138,0.08);
+  --rose-b:  rgba(255,107,138,0.2);
+  --violet:  #a07dff;
+  --violet-d:rgba(160,125,255,0.08);
+  --violet-b:rgba(160,125,255,0.2);
+  --teal:    #3fffd2;
+  --teal-d:  rgba(63,255,210,0.08);
+  --teal-b:  rgba(63,255,210,0.2);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--txt);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  min-height:100vh;
+  background-image:
+    radial-gradient(ellipse 70% 40% at 85% 5%,  rgba(63,255,210,0.03) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 50% at 5%  95%,  rgba(94,184,255,0.03) 0%, transparent 60%);
+}
+
+/* ─── SIDEBAR ─── */
+.sidebar {
+  position:fixed; left:0; top:0; bottom:0; width:210px;
+  background:var(--s1); border-right:1px solid var(--border);
+  padding:28px 0; z-index:100; overflow-y:auto;
+}
+.sidebar::-webkit-scrollbar { width:3px; }
+.sidebar::-webkit-scrollbar-thumb { background:var(--border); }
+
+.logo { padding:0 20px 22px; border-bottom:1px solid var(--border); margin-bottom:14px; }
+.logo-eyebrow { font-size:9px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:var(--teal); margin-bottom:6px; }
+.logo-title { font-family:'Instrument Serif', serif; font-size:22px; color:var(--txt); line-height:1.15; }
+.logo-level { font-size:11px; color:var(--muted); margin-top:3px; }
+
+.nav-group { margin-bottom:6px; }
+.nav-label { font-size:8.5px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--muted); padding:0 20px; margin-bottom:4px; display:block; }
+.nlink {
+  display:flex; align-items:center; gap:9px;
+  padding:7px 20px; font-size:12.5px; font-weight:500;
+  color:var(--muted); text-decoration:none;
+  transition:all 0.15s; border-left:2px solid transparent;
+}
+.nlink:hover, .nlink.on { color:var(--txt); border-left-color:var(--teal); background:rgba(63,255,210,0.04); }
+.nd { width:5px; height:5px; border-radius:50%; background:var(--border); flex-shrink:0; transition:background 0.15s; }
+.nlink:hover .nd, .nlink.on .nd { background:var(--teal); }
+
+/* ─── MAIN ─── */
+.main { margin-left:210px; }
+
+/* ─── HERO ─── */
+.hero {
+  padding:72px 60px 56px;
+  border-bottom:1px solid var(--border);
+  position:relative; overflow:hidden;
+  background:linear-gradient(145deg, #090c14 0%, var(--bg) 100%);
+}
+.hero::before {
+  content:'';
+  position:absolute; inset:0;
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.012) 0px, transparent 1px, transparent 64px, rgba(255,255,255,0.012) 65px),
+    repeating-linear-gradient(0deg,  rgba(255,255,255,0.012) 0px, transparent 1px, transparent 64px, rgba(255,255,255,0.012) 65px);
+  pointer-events:none;
+}
+.hero-eyebrow {
+  display:inline-flex; align-items:center; gap:7px;
+  background:var(--teal-d); border:1px solid var(--teal-b);
+  color:var(--teal); font-size:10px; font-weight:700;
+  letter-spacing:2px; text-transform:uppercase;
+  padding:5px 12px; border-radius:6px; margin-bottom:22px;
+}
+.hero-eyebrow::before { content:''; width:6px; height:6px; border-radius:50%; background:var(--teal); animation:pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.4;transform:scale(0.8)} }
+
+.hero h1 { font-family:'Instrument Serif', serif; font-size:64px; line-height:1.0; color:var(--txt); margin-bottom:16px; position:relative; z-index:1; }
+.hero h1 em { color:var(--teal); font-style:italic; }
+
+.hero-desc { font-size:15.5px; color:var(--soft); max-width:480px; line-height:1.65; margin-bottom:30px; }
+.hero-desc strong { color:var(--txt); font-weight:600; }
+
+.obj-row { display:flex; gap:8px; flex-wrap:wrap; }
+.obj-chip { padding:6px 13px; border-radius:6px; background:var(--s2); border:1px solid var(--border); font-size:12px; font-weight:500; color:var(--soft); display:flex; align-items:center; gap:6px; }
+.hero-deco {
+  position:absolute; right:56px; top:50%; transform:translateY(-50%);
+  font-family:'Instrument Serif', serif; font-style:italic;
+  font-size:160px; color:rgba(63,255,210,0.03);
+  user-select:none; pointer-events:none; line-height:1;
+}
+
+/* ─── CONTENT ─── */
+.content { padding:52px 60px 100px; max-width:900px; }
+
+/* ─── SECTION ─── */
+.section { margin-bottom:60px; }
+.sec-hdr { display:flex; align-items:flex-start; gap:18px; margin-bottom:24px; padding-bottom:16px; border-bottom:1px solid var(--border); }
+.sec-n { font-family:'DM Mono', monospace; font-size:11px; font-weight:500; color:var(--teal); background:var(--teal-d); border:1px solid var(--teal-b); padding:3px 8px; border-radius:5px; margin-top:5px; white-space:nowrap; }
+.sec-title { font-family:'Instrument Serif', serif; font-size:28px; color:var(--txt); line-height:1.15; }
+.sec-sub { font-size:12px; color:var(--muted); margin-top:3px; }
+
+p { font-size:15px; line-height:1.75; margin-bottom:10px; }
+
+/* ─── CARDS ─── */
+.card { border-radius:10px; padding:18px 22px; margin:14px 0; border:1px solid; }
+.card::before { display:block; font-size:8.5px; font-weight:700; letter-spacing:3px; text-transform:uppercase; margin-bottom:10px; }
+.cdef  { background:var(--sky-d);    border-color:var(--sky-b);    } .cdef::before  { content:'DEFINITION'; color:var(--sky);    }
+.cmet  { background:var(--violet-d); border-color:var(--violet-b); } .cmet::before  { content:'METHODE';    color:var(--violet); }
+.cex   { background:var(--teal-d);   border-color:var(--teal-b);   } .cex::before   { content:'EXEMPLE';    color:var(--teal);   }
+.cwarn { background:var(--rose-d);   border-color:var(--rose-b);   } .cwarn::before { content:'ATTENTION';  color:var(--rose);   }
+.ctip  { background:var(--amber-d);  border-color:var(--amber-b);  } .ctip::before  { content:'ASTUCE';     color:var(--amber);  }
+.clife { background:var(--lime-d);   border-color:var(--lime-b);   } .clife::before { content:'VIE REELLE'; color:var(--lime);   }
+
+/* ─── FORMULA BOX ─── */
+.fbox {
+  display:flex; gap:16px; margin:16px 0; flex-wrap:wrap;
+}
+.fcard {
+  flex:1; min-width:200px;
+  background:var(--s2); border:1px solid var(--border);
+  border-radius:10px; padding:18px 20px; text-align:center;
+  transition:border-color 0.2s;
+}
+.fcard:hover { border-color:var(--teal); }
+.fcard-title { font-size:9px; font-weight:700; letter-spacing:2.5px; text-transform:uppercase; color:var(--muted); margin-bottom:10px; }
+.fcard-shape {
+  margin:10px auto 12px;
+  width:80px; height:60px;
+}
+.fcard-formula { font-family:'DM Mono'; font-size:14px; color:var(--teal); font-weight:500; margin-top:8px; }
+
+/* ─── SVG SHAPES ─── */
+.shape-rect { fill:rgba(63,255,210,0.12); stroke:var(--teal); stroke-width:1.5; }
+.shape-sq   { fill:rgba(94,184,255,0.12); stroke:var(--sky);  stroke-width:1.5; }
+.shape-dim  { fill:none; stroke:var(--muted); stroke-width:1; stroke-dasharray:3,3; }
+.shape-lbl  { font-family:'DM Mono'; font-size:10px; fill:var(--soft); }
+.shape-lbl-hi { font-family:'DM Mono'; font-size:10px; fill:var(--teal); font-weight:500; }
+
+/* ─── CONVERSION TABLE ─── */
+.conv-row {
+  display:flex; align-items:stretch; border-radius:10px;
+  overflow:hidden; border:1px solid var(--border); margin:16px 0;
+}
+.conv-cell {
+  flex:1; padding:16px; text-align:center;
+  background:var(--s2); border-right:1px solid var(--border);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+}
+.conv-cell:last-child { border-right:none; }
+.conv-unit { font-family:'DM Mono'; font-size:18px; font-weight:500; color:var(--txt); }
+.conv-sub { font-size:10px; color:var(--muted); }
+.conv-arrow {
+  display:flex; align-items:center; justify-content:center; padding:0 8px;
+  background:var(--s1); flex-direction:column; gap:2px; min-width:64px;
+}
+.conv-x { font-family:'DM Mono'; font-size:10px; color:var(--teal); }
+.conv-d { font-family:'DM Mono'; font-size:10px; color:var(--rose); }
+
+/* ─── QUADRILLAGE SVG ─── */
+.grid-demo {
+  background:var(--s2); border:1px solid var(--border); border-radius:10px;
+  padding:20px; margin:16px 0; display:flex; gap:24px; flex-wrap:wrap; align-items:flex-start;
+}
+.grid-fig { text-align:center; }
+.grid-fig-label { font-size:11px; color:var(--muted); margin-top:8px; font-family:'DM Mono'; }
+.grid-fig-aire { font-size:12px; font-weight:700; color:var(--teal); margin-top:3px; font-family:'DM Mono'; }
+
+/* ─── STEPS ─── */
+.steps { background:var(--s2); border:1px solid var(--border); border-radius:9px; padding:16px 20px; margin:12px 0; font-family:'DM Mono', monospace; font-size:13.5px; }
+.sr { display:grid; grid-template-columns:140px 1fr; gap:12px; padding:5px 0; border-bottom:1px solid rgba(255,255,255,0.04); align-items:baseline; }
+.sr:last-child { border-bottom:none; }
+.slbl { color:var(--muted); font-size:10.5px; padding-top:2px; }
+.seq .h { color:var(--teal); font-weight:500; }
+.seq .ok { color:var(--lime); }
+
+/* ─── TABLE ─── */
+.stbl { width:100%; border-collapse:collapse; font-size:14px; margin:14px 0; border-radius:10px; overflow:hidden; }
+.stbl thead tr { background:var(--sky-d); }
+.stbl th { padding:11px 16px; text-align:left; font-size:9px; font-weight:700; letter-spacing:2.5px; text-transform:uppercase; color:var(--sky); }
+.stbl td { padding:10px 16px; border-bottom:1px solid var(--border); background:var(--s2); vertical-align:top; }
+.stbl tr:last-child td { border-bottom:none; }
+.stbl td:first-child { font-weight:600; }
+
+/* ─── EXERCISE ─── */
+.exblk { background:var(--s1); border:1px solid var(--border); border-radius:10px; overflow:hidden; margin:18px 0; }
+.exhdr { display:flex; align-items:center; justify-content:space-between; padding:13px 22px; border-bottom:1px solid var(--border); background:var(--s2); }
+.extitle { font-size:14px; font-weight:700; color:var(--txt); }
+.badge { font-size:9px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; padding:3px 9px; border-radius:5px; }
+.beasy { background:var(--teal-d); color:var(--teal); border:1px solid var(--teal-b); }
+.bmid  { background:var(--amber-d); color:var(--amber); border:1px solid var(--amber-b); }
+.bhard { background:var(--rose-d);  color:var(--rose);  border:1px solid var(--rose-b); }
+
+.exbody { padding:18px 22px; }
+.exol { list-style:none; display:flex; flex-direction:column; gap:8px; }
+.exol li { display:flex; align-items:baseline; gap:12px; padding:9px 13px; background:var(--s2); border-radius:7px; font-size:14px; }
+.exnum { font-family:'DM Mono'; font-size:11px; font-weight:500; color:var(--sky); min-width:20px; }
+
+/* ─── CORRECTION ─── */
+.corrBtn {
+  display:inline-flex; align-items:center; gap:6px;
+  margin-top:12px; padding:7px 14px; border-radius:7px;
+  background:transparent; border:1px solid var(--border);
+  color:var(--muted); font-family:'Plus Jakarta Sans';
+  font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.5px;
+  cursor:pointer; transition:all 0.2s;
+}
+.corrBtn:hover { border-color:var(--teal); color:var(--teal); }
+.corrPanel { display:none; margin-top:12px; padding:14px 18px; background:var(--teal-d); border:1px solid var(--teal-b); border-radius:8px; font-family:'DM Mono'; font-size:13px; line-height:2; }
+.corrPanel.on { display:block; animation:fu 0.2s ease; }
+@keyframes fu { from{opacity:0;transform:translateY(-5px)} to{opacity:1;transform:translateY(0)} }
+.cl2 { display:flex; gap:14px; align-items:baseline; padding:2px 0; }
+.cn2 { color:var(--teal); font-weight:500; min-width:60px; }
+.ce  { color:var(--txt); }
+
+/* ─── CHECKLIST ─── */
+.cl { list-style:none; display:flex; flex-direction:column; gap:8px; margin:10px 0; }
+.cl li { display:flex; align-items:flex-start; gap:11px; font-size:14.5px; }
+.cn { width:22px; height:22px; border-radius:5px; background:var(--teal-d); border:1px solid var(--teal-b); display:flex; align-items:center; justify-content:center; font-size:10px; color:var(--teal); flex-shrink:0; margin-top:2px; font-family:'DM Mono'; font-weight:500; }
+.al { list-style:none; display:flex; flex-direction:column; gap:7px; margin:10px 0; }
+.al li { display:flex; gap:10px; font-size:14.5px; line-height:1.6; }
+.al li::before { content:'→'; color:var(--amber); font-family:'DM Mono'; flex-shrink:0; margin-top:1px; }
+
+/* ─── QUIZ ─── */
+.qblk { background:var(--s2); border:1px solid var(--border); border-radius:9px; padding:16px 20px; margin-bottom:12px; }
+.qtext { font-size:14px; margin-bottom:12px; font-weight:500; line-height:1.5; }
+.qeq { font-family:'DM Mono'; color:var(--sky); font-size:14px; }
+.qopts { display:flex; gap:8px; flex-wrap:wrap; }
+.qopt { padding:7px 16px; border-radius:7px; background:var(--s1); border:1px solid var(--border); color:var(--txt); font-family:'DM Mono'; font-size:13px; cursor:pointer; transition:all 0.15s; }
+.qopt:hover { border-color:var(--sky); color:var(--sky); }
+.qopt.sel  { border-color:var(--sky);   background:var(--sky-d);  color:var(--sky);  }
+.qopt.good { border-color:var(--teal);  background:var(--teal-d); color:var(--teal); }
+.qopt.bad  { border-color:var(--rose);  background:var(--rose-d); color:var(--rose); }
+.qopt:disabled { cursor:not-allowed; }
+.qsubmit { display:inline-flex; align-items:center; gap:8px; margin-top:16px; padding:11px 28px; border-radius:8px; background:var(--teal); border:none; color:var(--bg); font-family:'Plus Jakarta Sans'; font-size:14px; font-weight:800; text-transform:uppercase; letter-spacing:0.5px; cursor:pointer; transition:opacity 0.2s; }
+.qsubmit:hover { opacity:0.88; }
+.qsubmit:disabled { opacity:0.35; cursor:not-allowed; }
+.qresult { display:none; margin-top:16px; padding:22px; border-radius:10px; text-align:center; }
+.qresult.on { display:block; animation:fu 0.3s ease; }
+.rscore { font-family:'Instrument Serif'; font-size:60px; line-height:1; margin-bottom:8px; }
+.rbar { height:5px; border-radius:3px; background:var(--border); margin:14px 0; overflow:hidden; }
+.rbarfill { height:100%; border-radius:3px; transition:width 0.8s ease; }
+.rmsg { font-size:14px; color:var(--soft); }
+
+/* ─── MISC ─── */
+.divider { height:1px; background:var(--border); margin:52px 0; }
+strong { font-weight:700; }
+.mono { font-family:'DM Mono'; font-size:13px; }
+
+@media (max-width:768px) {
+  .sidebar { display:none; }
+  .main { margin-left:0; }
+  .hero { padding:40px 24px 36px; }
+  .hero h1 { font-size:42px; }
+  .hero-deco { display:none; }
+  .content { padding:28px 20px 60px; }
+  .conv-row { flex-direction:column; }
+  .fbox { flex-direction:column; }
+}
+</style>
+</head>
+<body>
+
+<nav class="sidebar" role="navigation" aria-label="Navigation du cours">
+  <div class="logo">
+    <div class="logo-eyebrow">Mathematiques · 6eme</div>
+    <div class="logo-title">Les Aires</div>
+    <div class="logo-level">Cours complet + exercices</div>
+  </div>
+  <div class="nav-group">
+    <span class="nav-label">Le cours</span>
+    <a class="nlink on" href="#s1"><span class="nd"></span>C'est quoi une aire ?</a>
+    <a class="nlink" href="#s2"><span class="nd"></span>Calculer au quadrillage</a>
+    <a class="nlink" href="#s3"><span class="nd"></span>Les unites d'aire</a>
+    <a class="nlink" href="#s4"><span class="nd"></span>Convertir les unites</a>
+    <a class="nlink" href="#s5"><span class="nd"></span>Carre et rectangle</a>
+    <a class="nlink" href="#s6"><span class="nd"></span>Figures complexes</a>
+    <a class="nlink" href="#s7"><span class="nd"></span>Erreurs a eviter</a>
+  </div>
+  <div class="nav-group" style="margin-top:10px;">
+    <span class="nav-label">Pratique</span>
+    <a class="nlink" href="#s8"><span class="nd"></span>Exercices</a>
+    <a class="nlink" href="#s9"><span class="nd"></span>Entrainement</a>
+    <a class="nlink" href="#s10"><span class="nd"></span>Quiz final</a>
+    <a class="nlink" href="#s11"><span class="nd"></span>Synthese</a>
+    <a class="nlink" href="#sfeedback" style="color:var(--violet);border-left-color:transparent;" onmouseover="this.style.borderLeftColor='var(--violet)'" onmouseout="if(!this.classList.contains('on'))this.style.borderLeftColor='transparent'"><span class="nd" style="background:var(--violet-d);border:1px solid var(--violet-b);"></span>Votre avis</a>
+  </div>
+</nav>
+
+<div class="main">
+
+  <div class="hero">
+    <div class="hero-deco">cm²</div>
+    <div style="font-size:12px;font-weight:700;letter-spacing:1px;color:var(--amber);margin-bottom:10px;display:flex;align-items:center;gap:8px;">
+      <span style="background:var(--amber-d);border:1px solid var(--amber-b);padding:4px 12px;border-radius:6px;">👨‍🏫 Cours de Monsieur JULIEN</span>
+    </div>
+    <div class="hero-eyebrow">Programme officiel 6eme</div>
+    <h1>Les <em>Aires</em></h1>
+    <p class="hero-desc">Peindre une chambre, poser du carrelage, semer une pelouse… <strong>Calculer une aire, c'est utile partout.</strong> Ce chapitre te donne toutes les clés.</p>
+    <div class="obj-row">
+      <div class="obj-chip">📐 Comprendre ce qu'est une aire</div>
+      <div class="obj-chip">🔢 Maitriser les unites</div>
+      <div class="obj-chip">📏 Appliquer les formules</div>
+      <div class="obj-chip">✅ Resoudre des problemes concrets</div>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- S1 -->
+    <div class="section" id="s1">
+      <div class="sec-hdr">
+        <div class="sec-n">01</div>
+        <div>
+          <div class="sec-title">C'est quoi une aire ?</div>
+          <div class="sec-sub">La notion fondamentale du chapitre</div>
+        </div>
+      </div>
+
+      <div class="card cdef">
+        <p><strong>La surface</strong> d'une figure, c'est tout ce qui se trouve <strong>a l'interieur</strong> de la figure.</p>
+        <p style="margin-top:6px;"><strong>L'aire</strong> est la <strong>mesure</strong> de cette surface — c'est le nombre qui dit "combien de place" la figure occupe.</p>
+      </div>
+
+      <p>Imagine un carré dont le côté mesure 1 cm. Ce carré a une aire de <span class="mono">1 cm²</span> (on lit : "un centimètre carré").</p>
+
+      <div class="card cex">
+        <p style="margin-bottom:10px;"><strong>Exemple :</strong> comment compter une aire ?</p>
+        <div style="display:flex;gap:20px;flex-wrap:wrap;align-items:center;">
+          <div style="text-align:center;">
+            <svg width="60" height="66" viewBox="0 0 60 66">
+              <rect x="10" y="5" width="40" height="40" class="shape-sq"/>
+              <text x="30" y="30" text-anchor="middle" class="shape-lbl-hi" style="fill:var(--sky);">1 cm²</text>
+              <text x="30" y="58" text-anchor="middle" class="shape-lbl" style="font-size:9px;fill:var(--soft);">côté = 1 cm</text>
+            </svg>
+            <div style="font-size:11px;color:var(--muted);margin-top:4px;">1 carreau = 1 cm²</div>
+          </div>
+          <div style="color:var(--muted);font-size:18px;">→</div>
+          <div style="text-align:center;">
+            <svg width="100" height="50" viewBox="0 0 100 50">
+              <rect x="5" y="5" width="40" height="40" class="shape-sq" style="fill:rgba(94,184,255,0.12);stroke:var(--sky);"/>
+              <rect x="55" y="5" width="40" height="40" class="shape-sq" style="fill:rgba(94,184,255,0.12);stroke:var(--sky);"/>
+            </svg>
+            <div style="font-size:11px;color:var(--muted);margin-top:4px;">2 carreaux = <span style="color:var(--teal);">2 cm²</span></div>
+          </div>
+          <div style="color:var(--muted);font-size:18px;">→</div>
+          <div style="text-align:center;">
+            <svg width="110" height="75" viewBox="0 0 110 75">
+              <!-- 2 carrés pleins -->
+              <rect x="5"  y="5" width="40" height="40" class="shape-sq" style="fill:rgba(63,255,210,0.18);stroke:var(--teal);"/>
+              <rect x="65" y="5" width="40" height="40" class="shape-sq" style="fill:rgba(63,255,210,0.18);stroke:var(--teal);"/>
+              <!-- 2 demi-carreaux : moitiés basses de carrés (coupés horizontalement) -->
+              <rect x="5"  y="50" width="40" height="20" fill="rgba(63,255,210,0.13)" stroke="var(--teal)" stroke-width="1" stroke-dasharray="3,2"/>
+              <line x1="5" y1="50" x2="45" y2="50" stroke="var(--teal)" stroke-width="1.5"/>
+              <rect x="65" y="50" width="40" height="20" fill="rgba(63,255,210,0.13)" stroke="var(--teal)" stroke-width="1" stroke-dasharray="3,2"/>
+              <line x1="65" y1="50" x2="105" y2="50" stroke="var(--teal)" stroke-width="1.5"/>
+              <!-- ligne de coupe pointillée au milieu de chaque demi-carré -->
+              <line x1="5" y1="60" x2="45" y2="60" stroke="var(--amber)" stroke-width="1" stroke-dasharray="3,2" opacity="0.5"/>
+              <line x1="65" y1="60" x2="105" y2="60" stroke="var(--amber)" stroke-width="1" stroke-dasharray="3,2" opacity="0.5"/>
+              <!-- label ½ -->
+              <text x="25"  y="63" text-anchor="middle" style="font-family:'DM Mono';font-size:9px;fill:var(--amber);">½</text>
+              <text x="85" y="63" text-anchor="middle" style="font-family:'DM Mono';font-size:9px;fill:var(--amber);">½</text>
+            </svg>
+            <div style="font-size:11px;color:var(--muted);margin-top:4px;">figure irrégulière = <span style="color:var(--teal);">2,5 cm²</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card clife">
+        <p><strong>Dans la vie de tous les jours :</strong> on calcule des aires pour savoir combien de peinture acheter pour une chambre, quelle surface de carrelage poser, ou encore si un terrain de foot est plus grand qu'un autre.</p>
+      </div>
+
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- S2 -->
+    <div class="section" id="s2">
+      <div class="sec-hdr">
+        <div class="sec-n">02</div>
+        <div>
+          <div class="sec-title">Calculer une aire avec un quadrillage</div>
+          <div class="sec-sub">La methode de comptage des carreaux</div>
+        </div>
+      </div>
+
+      <div class="card cmet">
+        <p style="margin-bottom:8px;"><strong>Methode en 3 etapes :</strong></p>
+        <ul class="cl">
+          <li><span class="cn">1</span><span>Compter le nombre de <strong>carreaux entiers</strong> dans la figure.</span></li>
+          <li><span class="cn">2</span><span>Pour les <strong>demi-carreaux</strong> (triangles), compter <strong>0,5</strong> par demi-carreau.</span></li>
+          <li><span class="cn">3</span><span><strong>Additionner</strong> carreaux entiers + demi-carreaux.</span></li>
+        </ul>
+      </div>
+
+      <div class="card cex">
+        <p style="margin-bottom:12px;"><strong>Exemples :</strong> (l'unité est le carreau)</p>
+        <div class="grid-demo">
+          <!-- Figure 1 : rectangle 4x3 = 12 carreaux -->
+          <div class="grid-fig">
+            <svg width="100" height="90" viewBox="0 0 100 90">
+              <!-- grille -->
+              <line x1="10" y1="10" x2="90" y2="10" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+              <line x1="10" y1="30" x2="90" y2="30" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+              <line x1="10" y1="50" x2="90" y2="50" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+              <line x1="10" y1="70" x2="90" y2="70" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+              <line x1="10" y1="10" x2="10" y2="70" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+              <line x1="30" y1="10" x2="30" y2="70" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+              <line x1="50" y1="10" x2="50" y2="70" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+              <line x1="70" y1="10" x2="70" y2="70" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+              <line x1="90" y1="10" x2="90" y2="70" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+              <!-- rectangle 4 colonnes × 3 lignes = 12 carreaux -->
+              <rect x="10" y="10" width="80" height="60" fill="rgba(63,255,210,0.15)" stroke="var(--teal)" stroke-width="1.5"/>
+              <text x="50" y="84" text-anchor="middle" style="font-family:'DM Mono';font-size:9px;fill:var(--muted);">4 × 3 = 12</text>
+            </svg>
+            <div class="grid-fig-label">Figure 1</div>
+            <div class="grid-fig-aire">Aire = 12 carreaux</div>
+          </div>
+          <!-- Figure 2 : triangle rectangle = 2 demi-carreaux = 1 carreau -->
+          <div class="grid-fig">
+            <svg width="80" height="90" viewBox="0 0 80 90">
+              <!-- grille 2x1 -->
+              <line x1="10" y1="10" x2="70" y2="10" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+              <line x1="10" y1="50" x2="70" y2="50" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+              <line x1="10" y1="10" x2="10" y2="50" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+              <line x1="40" y1="10" x2="40" y2="50" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+              <line x1="70" y1="10" x2="70" y2="50" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+              <!-- triangle rectangle exactement dans 2 carreaux -->
+              <polygon points="10,50 70,50 10,10" fill="rgba(63,255,210,0.15)" stroke="var(--teal)" stroke-width="1.5"/>
+              <!-- angle droit -->
+              <polyline points="10,18 18,18 18,10" fill="none" stroke="var(--teal)" stroke-width="1" opacity="0.5"/>
+              <text x="40" y="84" text-anchor="middle" style="font-family:'DM Mono';font-size:9px;fill:var(--muted);">2 × ½ = 1</text>
+            </svg>
+            <div class="grid-fig-label">Figure 2</div>
+            <div class="grid-fig-aire">Aire = 2×½ = 1 carreau</div>
+          </div>
+          <!-- Figure 3 : L-shape = 6 carreaux -->
+          <div class="grid-fig">
+            <svg width="100" height="90" viewBox="0 0 100 90">
+              <line x1="10" y1="10" x2="90" y2="10" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+              <line x1="10" y1="30" x2="90" y2="30" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+              <line x1="10" y1="50" x2="90" y2="50" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+              <line x1="10" y1="70" x2="90" y2="70" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+              <line x1="10" y1="10" x2="10" y2="70" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+              <line x1="30" y1="10" x2="30" y2="70" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+              <line x1="50" y1="10" x2="50" y2="70" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+              <line x1="70" y1="10" x2="70" y2="70" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+              <line x1="90" y1="10" x2="90" y2="70" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+              <!-- L-shape : rectangle 4×2=8 + rectangle 2×1=2 en haut à gauche = 10 carreaux -->
+              <polygon points="10,10 50,10 50,30 90,30 90,70 10,70" fill="rgba(63,255,210,0.15)" stroke="var(--teal)" stroke-width="1.5"/>
+              <text x="50" y="84" text-anchor="middle" style="font-family:'DM Mono';font-size:9px;fill:var(--muted);">6 + 4 = 10</text>
+            </svg>
+            <div class="grid-fig-label">Figure 3</div>
+            <div class="grid-fig-aire">Aire = 6 + 4 = 10 carreaux</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card ctip">
+        <p><strong>Astuce pour les triangles :</strong> si le triangle est la moitié d'un rectangle, son aire = (longueur × largeur) ÷ 2. On verra ca en detail dans un autre chapitre.</p>
+      </div>
+
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- S3 -->
+    <div class="section" id="s3">
+      <div class="sec-hdr">
+        <div class="sec-n">03</div>
+        <div>
+          <div class="sec-title">Les unites d'aire</div>
+          <div class="sec-sub">mm², cm², dm², m²... a quoi ca sert ?</div>
+        </div>
+      </div>
+
+      <p>On choisit l'unite d'aire selon la taille de ce qu'on mesure :</p>
+
+      <div style="margin:16px 0;">
+        <div class="conv-row">
+          <div class="conv-cell">
+            <div class="conv-unit">mm²</div>
+            <div class="conv-sub">millimetre carré</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:4px;">timbre-poste</div>
+          </div>
+          <div class="conv-arrow">
+            <div class="conv-x">× 100</div>
+            <div style="font-size:16px;color:var(--muted);">⇄</div>
+            <div class="conv-d">÷ 100</div>
+          </div>
+          <div class="conv-cell">
+            <div class="conv-unit">cm²</div>
+            <div class="conv-sub">centimetre carré</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:4px;">gomme, carte</div>
+          </div>
+          <div class="conv-arrow">
+            <div class="conv-x">× 100</div>
+            <div style="font-size:16px;color:var(--muted);">⇄</div>
+            <div class="conv-d">÷ 100</div>
+          </div>
+          <div class="conv-cell">
+            <div class="conv-unit">dm²</div>
+            <div class="conv-sub">decimetre carré</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:4px;">feuille A4</div>
+          </div>
+          <div class="conv-arrow">
+            <div class="conv-x">× 100</div>
+            <div style="font-size:16px;color:var(--muted);">⇄</div>
+            <div class="conv-d">÷ 100</div>
+          </div>
+          <div class="conv-cell">
+            <div class="conv-unit">m²</div>
+            <div class="conv-sub">metre carré</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:4px;">piece, jardin</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card cwarn">
+        <p><strong>Piege classique !</strong> Pour les longueurs, on multiplie/divise par 10 entre deux unites consecutives. Pour les aires, c'est <strong>× 100 ou ÷ 100</strong> — parce que l'aire est une surface en 2D !</p>
+        <p style="margin-top:6px;font-family:'DM Mono';font-size:13px;">1 m = 10 dm  →  1 m² = 10 × 10 = <span style="color:var(--rose);">100 dm²</span></p>
+      </div>
+
+      <div class="card cdef">
+        <p><strong>A retenir :</strong></p>
+        <ul class="al">
+          <li>1 m² = 100 dm²</li>
+          <li>1 dm² = 100 cm²</li>
+          <li>1 cm² = 100 mm²</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- S4 -->
+    <div class="section" id="s4">
+      <div class="sec-hdr">
+        <div class="sec-n">04</div>
+        <div>
+          <div class="sec-title">Convertir les unites d'aire</div>
+          <div class="sec-sub">× 100 pour descendre, ÷ 100 pour monter</div>
+        </div>
+      </div>
+
+      <div class="card cmet">
+        <p style="margin-bottom:8px;"><strong>Methode :</strong></p>
+        <ul class="cl">
+          <li><span class="cn">1</span><span>Reperer de quelle unite on part et vers laquelle on va.</span></li>
+          <li><span class="cn">2</span><span>Si on va vers une <strong>unite plus petite</strong> (ex: m² → dm²) : on <strong>multiplie par 100</strong>.</span></li>
+          <li><span class="cn">3</span><span>Si on va vers une <strong>unite plus grande</strong> (ex: cm² → dm²) : on <strong>divise par 100</strong>.</span></li>
+        </ul>
+      </div>
+
+      <div class="card cex">
+        <p style="margin-bottom:10px;"><strong>Exemples :</strong></p>
+        <div class="steps">
+          <div class="sr">
+            <div class="slbl">a) 3,4 m² en dm²</div>
+            <div class="seq"><span class="h">1 m² = 100 dm²</span></div>
+          </div>
+          <div class="sr">
+            <div class="slbl"></div>
+            <div class="seq"><span class="ok">3,4 m² = 3,4 × 100 = <strong>340 dm²</strong></span></div>
+          </div>
+          <div class="sr">
+            <div class="slbl">b) 863 cm² en dm²</div>
+            <div class="seq"><span class="h">100 cm² = 1 dm²</span></div>
+          </div>
+          <div class="sr">
+            <div class="slbl"></div>
+            <div class="seq"><span class="ok">863 cm² = 863 ÷ 100 = <strong>8,63 dm²</strong></span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- S5 -->
+    <div class="section" id="s5">
+      <div class="sec-hdr">
+        <div class="sec-n">05</div>
+        <div>
+          <div class="sec-title">Aire du carre et du rectangle</div>
+          <div class="sec-sub">Les deux formules essentielles</div>
+        </div>
+      </div>
+
+      <div class="fbox">
+        <div class="fcard">
+          <div class="fcard-title">Rectangle</div>
+          <svg width="160" height="100" viewBox="0 0 160 100" style="margin:0 auto;display:block;">
+            <rect x="20" y="15" width="110" height="55" class="shape-rect"/>
+            <!-- flèche longueur (sous la figure) -->
+            <line x1="20" y1="84" x2="130" y2="84" stroke="var(--teal)" stroke-width="1.2"/>
+            <line x1="20" y1="80" x2="20" y2="88" stroke="var(--teal)" stroke-width="1.2"/>
+            <line x1="130" y1="80" x2="130" y2="88" stroke="var(--teal)" stroke-width="1.2"/>
+            <text x="75" y="97" text-anchor="middle" style="font-family:'DM Mono';font-size:10px;fill:var(--teal);">Longueur (L)</text>
+            <!-- flèche largeur (à droite de la figure) -->
+            <line x1="140" y1="15" x2="140" y2="70" stroke="var(--sky)" stroke-width="1.2"/>
+            <line x1="136" y1="15" x2="144" y2="15" stroke="var(--sky)" stroke-width="1.2"/>
+            <line x1="136" y1="70" x2="144" y2="70" stroke="var(--sky)" stroke-width="1.2"/>
+            <text x="155" y="46" text-anchor="middle" style="font-family:'DM Mono';font-size:10px;fill:var(--sky);" transform="rotate(90,152,46)">Largeur (l)</text>
+          </svg>
+          <div class="fcard-formula">Aire = L × l</div>
+        </div>
+        <div class="fcard">
+          <div class="fcard-title">Carré</div>
+          <svg width="120" height="110" viewBox="0 0 120 110" style="margin:0 auto;display:block;">
+            <rect x="20" y="10" width="70" height="70" class="shape-sq"/>
+            <!-- flèche côté (sous la figure) -->
+            <line x1="20" y1="90" x2="90" y2="90" stroke="var(--sky)" stroke-width="1.2"/>
+            <line x1="20" y1="86" x2="20" y2="94" stroke="var(--sky)" stroke-width="1.2"/>
+            <line x1="90" y1="86" x2="90" y2="94" stroke="var(--sky)" stroke-width="1.2"/>
+            <text x="55" y="106" text-anchor="middle" style="font-family:'DM Mono';font-size:10px;fill:var(--sky);">Côté (c)</text>
+          </svg>
+          <div class="fcard-formula">Aire = c × c</div>
+        </div>
+      </div>
+
+      <div class="card cex">
+        <p style="margin-bottom:10px;"><strong>Exemple a) :</strong> Rectangle de longueur 5 cm et largeur 2,5 cm.</p>
+        <div class="steps">
+          <div class="sr">
+            <div class="slbl">Formule</div>
+            <div class="seq"><span class="h">Aire = L × l</span></div>
+          </div>
+          <div class="sr">
+            <div class="slbl">Calcul</div>
+            <div class="seq">Aire = 5 cm × 2,5 cm</div>
+          </div>
+          <div class="sr">
+            <div class="slbl">Resultat</div>
+            <div class="seq"><span class="ok">Aire = 12,5 cm²</span></div>
+          </div>
+        </div>
+        <p style="margin-top:14px;margin-bottom:10px;"><strong>Exemple b) :</strong> Carre de cote 4 cm.</p>
+        <div class="steps">
+          <div class="sr">
+            <div class="slbl">Formule</div>
+            <div class="seq"><span class="h">Aire = c × c</span></div>
+          </div>
+          <div class="sr">
+            <div class="slbl">Calcul</div>
+            <div class="seq">Aire = 4 cm × 4 cm</div>
+          </div>
+          <div class="sr">
+            <div class="slbl">Resultat</div>
+            <div class="seq"><span class="ok">Aire = 16 cm²</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card clife">
+        <p><strong>Application reelle :</strong> une piece rectangulaire mesure 4,5 m × 3 m. Son aire est 4,5 × 3 = <strong>13,5 m²</strong>. Si un pot de peinture couvre 10 m², il faut <strong>2 pots</strong> pour peindre le sol (car 13,5 > 10).</p>
+      </div>
+
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- S6 -->
+    <div class="section" id="s6">
+      <div class="sec-hdr">
+        <div class="sec-n">06</div>
+        <div>
+          <div class="sec-title">Figures complexes</div>
+          <div class="sec-sub">Decomposer pour mieux calculer</div>
+        </div>
+      </div>
+
+      <p>Quand une figure n'est ni un simple carre ni un simple rectangle, on la <strong>decoupe en figures simples</strong> dont on sait calculer l'aire.</p>
+
+      <div class="card cmet">
+        <p style="margin-bottom:8px;"><strong>Methode :</strong></p>
+        <ul class="cl">
+          <li><span class="cn">1</span><span>Identifier les formes simples dans la figure (carres, rectangles…).</span></li>
+          <li><span class="cn">2</span><span>Calculer l'aire de <strong>chaque partie</strong> separement.</span></li>
+          <li><span class="cn">3</span><span><strong>Additionner</strong> toutes les aires partielles.</span></li>
+        </ul>
+      </div>
+
+      <div class="card cex">
+        <p style="margin-bottom:14px;"><strong>Exemple :</strong> figure en forme de "L"</p>
+        <div style="display:flex;gap:32px;flex-wrap:wrap;align-items:center;">
+          <div style="text-align:center;">
+            <svg width="190" height="115" viewBox="0 0 190 115">
+              <!-- R1 : 6 cm × 2 cm (haut-gauche) -->
+              <rect x="20" y="18" width="60" height="20" fill="rgba(94,184,255,0.15)" stroke="var(--sky)" stroke-width="1.5"/>
+              <!-- R2 : 8 cm × 3 cm (bas entier) -->
+              <rect x="20" y="38" width="80" height="30" fill="rgba(160,125,255,0.15)" stroke="var(--violet)" stroke-width="1.5"/>
+              <!-- Séparation pointillée -->
+              <line x1="20" y1="38" x2="80" y2="38" stroke="var(--amber)" stroke-width="1.5" stroke-dasharray="4,3"/>
+              <!-- Labels centrés -->
+              <text x="50" y="32" text-anchor="middle" style="font-family:'DM Mono';font-size:10px;font-weight:600;fill:var(--sky);">R1</text>
+              <text x="60" y="57" text-anchor="middle" style="font-family:'DM Mono';font-size:10px;font-weight:600;fill:var(--violet);">R2</text>
+
+              <!-- Cote R1 largeur = 6 cm (flèche au-dessus) -->
+              <line x1="20" y1="12" x2="80" y2="12" stroke="var(--sky)" stroke-width="1.2"/>
+              <line x1="20" y1="9"  x2="20" y2="15" stroke="var(--sky)" stroke-width="1.2"/>
+              <line x1="80" y1="9"  x2="80" y2="15" stroke="var(--sky)" stroke-width="1.2"/>
+              <text x="50" y="9" text-anchor="middle" style="font-family:'DM Mono';font-size:9px;fill:var(--sky);">6 cm</text>
+
+              <!-- Cote R1 hauteur = 2 cm (flèche à droite du R1) -->
+              <line x1="86" y1="18" x2="86" y2="38" stroke="var(--sky)" stroke-width="1.2"/>
+              <line x1="83" y1="18" x2="89" y2="18" stroke="var(--sky)" stroke-width="1.2"/>
+              <line x1="83" y1="38" x2="89" y2="38" stroke="var(--sky)" stroke-width="1.2"/>
+              <text x="94" y="31" text-anchor="start" style="font-family:'DM Mono';font-size:9px;fill:var(--sky);">2 cm</text>
+
+              <!-- Cote R2 longueur = 8 cm (flèche en bas) -->
+              <line x1="20" y1="76" x2="100" y2="76" stroke="var(--violet)" stroke-width="1.2"/>
+              <line x1="20" y1="73" x2="20"  y2="79" stroke="var(--violet)" stroke-width="1.2"/>
+              <line x1="100" y1="73" x2="100" y2="79" stroke="var(--violet)" stroke-width="1.2"/>
+              <text x="60" y="90" text-anchor="middle" style="font-family:'DM Mono';font-size:9px;fill:var(--violet);">8 cm</text>
+
+              <!-- Cote R2 hauteur = 3 cm (flèche à droite du R2) -->
+              <line x1="106" y1="38" x2="106" y2="68" stroke="var(--violet)" stroke-width="1.2"/>
+              <line x1="103" y1="38" x2="109" y2="38" stroke="var(--violet)" stroke-width="1.2"/>
+              <line x1="103" y1="68" x2="109" y2="68" stroke="var(--violet)" stroke-width="1.2"/>
+              <text x="114" y="57" text-anchor="start" style="font-family:'DM Mono';font-size:9px;fill:var(--violet);">3 cm</text>
+            </svg>
+            <div style="font-size:11px;color:var(--muted);margin-top:6px;">Figure en L</div>
+          </div>
+          <div style="flex:1;min-width:180px;">
+            <div class="steps">
+              <div class="sr">
+                <div class="slbl" style="color:var(--sky);">Rectangle R1</div>
+                <div class="seq"><span class="h">6 × 2 = 12 cm²</span></div>
+              </div>
+              <div class="sr">
+                <div class="slbl" style="color:var(--violet);">Rectangle R2</div>
+                <div class="seq"><span class="h">8 × 3 = 24 cm²</span></div>
+              </div>
+              <div class="sr">
+                <div class="slbl">Aire totale</div>
+                <div class="seq"><span class="ok">12 + 24 = 36 cm²</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card cex">
+        <p style="margin-bottom:14px;"><strong>Exemple :</strong> carre + rectangle colles (exercice du cours)</p>
+        <div class="steps">
+          <div class="sr">
+            <div class="slbl">Carre (4×4)</div>
+            <div class="seq"><span class="h">Aire = 4 × 4 = 16 cm²</span></div>
+          </div>
+          <div class="sr">
+            <div class="slbl">Rectangle (4,5×3)</div>
+            <div class="seq"><span class="h">Aire = 4,5 × 3 = 13,5 cm²</span></div>
+          </div>
+          <div class="sr">
+            <div class="slbl">Aire totale</div>
+            <div class="seq"><span class="ok">16 + 13,5 = 29,5 cm²</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- S7 -->
+    <div class="section" id="s7">
+      <div class="sec-hdr">
+        <div class="sec-n">07</div>
+        <div>
+          <div class="sec-title">Erreurs a eviter</div>
+          <div class="sec-sub">Les pieges les plus frequents</div>
+        </div>
+      </div>
+
+      <div class="card cwarn">
+        <p style="margin-bottom:8px;"><strong>Erreur n°1 :</strong> oublier l'unite carree.</p>
+        <p style="font-family:'DM Mono';font-size:13px;">❌  Aire = 15 <span style="color:var(--rose);">(sans unite)</span></p>
+        <p style="font-family:'DM Mono';font-size:13px;margin-top:4px;">✅  Aire = 15 <span style="color:var(--teal);">cm²</span></p>
+        <p style="margin-top:8px;font-size:13px;color:var(--soft);">L'aire est TOUJOURS exprimee en unites <strong>carrees</strong>.</p>
+      </div>
+
+      <div class="card cwarn">
+        <p style="margin-bottom:8px;"><strong>Erreur n°2 :</strong> confondre les conversions longueur et aire.</p>
+        <p style="font-family:'DM Mono';font-size:13px;">❌  1 m² = 10 dm²  <span style="color:var(--rose);">(faux !)</span></p>
+        <p style="font-family:'DM Mono';font-size:13px;margin-top:4px;">✅  1 m² = <span style="color:var(--teal);">100</span> dm²</p>
+      </div>
+
+      <div class="card cwarn">
+        <p style="margin-bottom:8px;"><strong>Erreur n°3 :</strong> additionner les cotes au lieu de les multiplier.</p>
+        <p style="font-family:'DM Mono';font-size:13px;">❌  Aire rectangle = 5 + 3 = 8 <span style="color:var(--rose);">(c'est le perimetre !)</span></p>
+        <p style="font-family:'DM Mono';font-size:13px;margin-top:4px;">✅  Aire rectangle = 5 × 3 = <span style="color:var(--teal);">15 cm²</span></p>
+      </div>
+
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- S8 -->
+    <div class="section" id="s8">
+      <div class="sec-hdr">
+        <div class="sec-n">08</div>
+        <div>
+          <div class="sec-title">Exercices</div>
+          <div class="sec-sub">Entrainement progressif</div>
+        </div>
+      </div>
+
+      <!-- Exercice 1 -->
+      <div class="exblk">
+        <div class="exhdr">
+          <div class="extitle">Exercice 1 — Calculs directs</div>
+          <span class="badge beasy">Facile</span>
+        </div>
+        <div class="exbody">
+          <ul class="exol">
+            <li><span class="exnum">a)</span>Calcule l'aire d'un rectangle de longueur 8 cm et de largeur 3 cm.</li>
+            <li><span class="exnum">b)</span>Calcule l'aire d'un carre de cote 6 cm.</li>
+            <li><span class="exnum">c)</span>Un rectangle a une longueur de 12 m et une largeur de 4,5 m. Quelle est son aire ?</li>
+            <li><span class="exnum">d)</span>Calcule l'aire d'un carre de cote 2,5 dm.</li>
+          </ul>
+          <button class="corrBtn" onclick="tc('corr1',this)">Voir la correction</button>
+          <div id="corr1" class="corrPanel">
+            <div class="cl2"><span class="cn2">a)</span><span class="ce">8 × 3 = 24 cm²</span></div>
+            <div class="cl2"><span class="cn2">b)</span><span class="ce">6 × 6 = 36 cm²</span></div>
+            <div class="cl2"><span class="cn2">c)</span><span class="ce">12 × 4,5 = 54 m²</span></div>
+            <div class="cl2"><span class="cn2">d)</span><span class="ce">2,5 × 2,5 = 6,25 dm²</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Exercice 2 -->
+      <div class="exblk">
+        <div class="exhdr">
+          <div class="extitle">Exercice 2 — Conversions</div>
+          <span class="badge bmid">Moyen</span>
+        </div>
+        <div class="exbody">
+          <ul class="exol">
+            <li><span class="exnum">a)</span>Convertis 5,2 m² en dm².</li>
+            <li><span class="exnum">b)</span>Convertis 450 cm² en dm².</li>
+            <li><span class="exnum">c)</span>Convertis 3 dm² en cm².</li>
+            <li><span class="exnum">d)</span>Convertis 2 500 mm² en cm².</li>
+          </ul>
+          <button class="corrBtn" onclick="tc('corr2',this)">Voir la correction</button>
+          <div id="corr2" class="corrPanel">
+            <div class="cl2"><span class="cn2">a)</span><span class="ce">5,2 × 100 = 520 dm²</span></div>
+            <div class="cl2"><span class="cn2">b)</span><span class="ce">450 ÷ 100 = 4,5 dm²</span></div>
+            <div class="cl2"><span class="cn2">c)</span><span class="ce">3 × 100 = 300 cm²</span></div>
+            <div class="cl2"><span class="cn2">d)</span><span class="ce">2 500 ÷ 100 = 25 cm²</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Exercice 3 -->
+      <div class="exblk">
+        <div class="exhdr">
+          <div class="extitle">Exercice 3 — Figure composee</div>
+          <span class="badge bhard">Difficile</span>
+        </div>
+        <div class="exbody">
+          <p style="margin-bottom:12px;">Une figure est composee d'un rectangle de 10 cm × 4 cm, auquel on a colle un carre de cote 4 cm sur le cote droit.</p>
+          <ul class="exol">
+            <li><span class="exnum">1)</span>Decompose la figure en parties simples.</li>
+            <li><span class="exnum">2)</span>Calcule l'aire de chaque partie.</li>
+            <li><span class="exnum">3)</span>Donne l'aire totale de la figure.</li>
+          </ul>
+          <button class="corrBtn" onclick="tc('corr3',this)">Voir la correction</button>
+          <div id="corr3" class="corrPanel">
+            <div class="cl2"><span class="cn2">1)</span><span class="ce">Rectangle (10×4) + Carre (4×4)</span></div>
+            <div class="cl2"><span class="cn2">2)</span><span class="ce">Rectangle : 10 × 4 = 40 cm²  |  Carre : 4 × 4 = 16 cm²</span></div>
+            <div class="cl2"><span class="cn2">3)</span><span class="ce" style="color:var(--teal);font-weight:600;">Aire totale = 40 + 16 = 56 cm²</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Exercice 4 : probleme concret -->
+      <div class="exblk">
+        <div class="exhdr">
+          <div class="extitle">Exercice 4 — Probleme concret</div>
+          <span class="badge bhard">Difficile</span>
+        </div>
+        <div class="exbody">
+          <p style="margin-bottom:12px;">Une salle de classe rectangulaire mesure 9 m de long et 6 m de large. On veut poser du carrelage. Chaque carreau carre a un cote de 50 cm.</p>
+          <ul class="exol">
+            <li><span class="exnum">1)</span>Calcule l'aire de la salle en m².</li>
+            <li><span class="exnum">2)</span>Calcule l'aire d'un carreau en cm², puis en m².</li>
+            <li><span class="exnum">3)</span>Combien de carreaux faut-il commander ? (on prend 10% de plus pour les coupes)</li>
+          </ul>
+          <button class="corrBtn" onclick="tc('corr4',this)">Voir la correction</button>
+          <div id="corr4" class="corrPanel">
+            <div class="cl2"><span class="cn2">1)</span><span class="ce">9 × 6 = 54 m²</span></div>
+            <div class="cl2"><span class="cn2">2)</span><span class="ce">50 cm × 50 cm = 2 500 cm² = 0,25 m²</span></div>
+            <div class="cl2"><span class="cn2">3)</span><span class="ce">54 ÷ 0,25 = 216 carreaux × 1,10 ≈ 238 carreaux</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- S9 : Entrainement aleatoire -->
+    <div class="section" id="s9">
+      <div class="sec-hdr">
+        <div class="sec-n">09</div>
+        <div>
+          <div class="sec-title">Entrainement aleatoire</div>
+          <div class="sec-sub">Un nouveau calcul a chaque fois</div>
+        </div>
+      </div>
+
+      <div class="exblk">
+        <div class="exhdr">
+          <div class="extitle">Calcule l'aire de cette figure</div>
+          <span class="badge beasy">Genere aleatoirement</span>
+        </div>
+        <div class="exbody">
+          <div id="randDisplay" style="font-family:'DM Mono';font-size:22px;font-weight:500;color:var(--sky);text-align:center;padding:24px;background:var(--s2);border-radius:9px;margin:0 0 14px;min-height:72px;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);">
+            Clique sur "Nouveau calcul" !
+          </div>
+          <button class="corrBtn" style="background:var(--teal-d);border-color:var(--teal-b);color:var(--teal);margin-right:8px;" onclick="newRand()">▶ Nouveau calcul</button>
+          <button class="corrBtn" onclick="showRandCorr()">Voir la correction</button>
+          <div id="randCorr" class="corrPanel"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- S10 : Quiz -->
+    <div class="section" id="s10">
+      <div class="sec-hdr">
+        <div class="sec-n">10</div>
+        <div>
+          <div class="sec-title">Quiz final</div>
+          <div class="sec-sub">10 questions pour tester tes connaissances</div>
+        </div>
+      </div>
+
+      <div class="exblk">
+        <div class="exhdr">
+          <div class="extitle">Quiz — Les Aires en 6eme</div>
+          <span class="badge bhard">10 questions</span>
+        </div>
+        <div class="exbody">
+          <div id="qcontainer"></div>
+          <button class="qsubmit" id="qsubmit" onclick="submitQ()">Verifier mes reponses</button>
+          <div class="qresult" id="qresult">
+            <div class="rscore" id="rscore"></div>
+            <div class="rbar"><div class="rbarfill" id="rbarfill"></div></div>
+            <div class="rmsg" id="rmsg"></div>
+            <button class="corrBtn" style="margin-top:16px;background:var(--teal-d);border-color:var(--teal-b);color:var(--teal);" onclick="restartQ()">Recommencer le quiz</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- S11 : Synthese -->
+    <div class="section" id="s11">
+      <div class="sec-hdr">
+        <div class="sec-n">11</div>
+        <div>
+          <div class="sec-title">Synthese</div>
+          <div class="sec-sub">Tout ce qu'il faut savoir — a relire avant le controle</div>
+        </div>
+      </div>
+
+      <table class="stbl">
+        <thead><tr><th>Ce qu'il faut maitriser</th><th>Points cles</th><th>Erreur classique</th></tr></thead>
+        <tbody>
+          <tr><td>Definir une aire</td><td>Mesure de la surface interieure, en unites carrees</td><td>Confondre aire et perimetre</td></tr>
+          <tr><td>Quadrillage</td><td>Entiers + demi-carreaux (×0,5)</td><td>Oublier les demi-carreaux</td></tr>
+          <tr><td>Unites d'aire</td><td>mm², cm², dm², m² — toujours en unites CARREES</td><td>Ecrire le resultat sans l'unite</td></tr>
+          <tr><td>Conversions</td><td>× 100 ou ÷ 100 entre deux unites consecutives</td><td>Diviser ou multiplier par 10</td></tr>
+          <tr><td>Aire du rectangle</td><td>L × l</td><td>Additionner (L+l) au lieu de multiplier</td></tr>
+          <tr><td>Aire du carre</td><td>c × c</td><td>Multiplier par 4 (qui est le perimetre)</td></tr>
+          <tr><td>Figures complexes</td><td>Decomposer → calculer chaque partie → additionner</td><td>Oublier une partie de la figure</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- FEEDBACK -->
+    <div class="section" id="sfeedback">
+      <div class="sec-hdr">
+        <div class="sec-n" style="background:var(--violet-d);border-color:var(--violet-b);color:var(--violet);">✉</div>
+        <div>
+          <div class="sec-title">Votre avis sur ce cours</div>
+          <div class="sec-sub">Une suggestion, une erreur, quelque chose qui n'est pas clair ? Dites-le !</div>
+        </div>
+      </div>
+
+      <form action="https://formspree.io/f/mojyzprj" method="POST" id="feedbackForm" style="max-width:600px;">
+        <div style="margin-bottom:14px;">
+          <label style="display:block;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:7px;">Votre nom (facultatif)</label>
+          <input type="text" name="nom" placeholder="Ex : Camille, eleve de 6eB..."
+            style="width:100%;background:var(--s2);border:1px solid var(--border);border-radius:8px;padding:10px 14px;color:var(--txt);font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;outline:none;transition:border-color 0.2s;"
+            onfocus="this.style.borderColor='var(--violet)'" onblur="this.style.borderColor='var(--border)'">
+        </div>
+        <div style="margin-bottom:14px;">
+          <label style="display:block;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:7px;">Ce que vous avez pense du cours</label>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+            <label style="cursor:pointer;"><input type="radio" name="note" value="Tres bien" style="display:none;" onchange="highlightNote(this)"><span class="note-chip" style="padding:7px 14px;border-radius:6px;background:var(--s2);border:1px solid var(--border);font-size:13px;font-weight:500;color:var(--soft);display:inline-block;transition:all 0.15s;cursor:pointer;">👍 Tres bien</span></label>
+            <label style="cursor:pointer;"><input type="radio" name="note" value="Bien" style="display:none;" onchange="highlightNote(this)"><span class="note-chip" style="padding:7px 14px;border-radius:6px;background:var(--s2);border:1px solid var(--border);font-size:13px;font-weight:500;color:var(--soft);display:inline-block;transition:all 0.15s;cursor:pointer;">🙂 Bien</span></label>
+            <label style="cursor:pointer;"><input type="radio" name="note" value="Moyen" style="display:none;" onchange="highlightNote(this)"><span class="note-chip" style="padding:7px 14px;border-radius:6px;background:var(--s2);border:1px solid var(--border);font-size:13px;font-weight:500;color:var(--soft);display:inline-block;transition:all 0.15s;cursor:pointer;">😐 Moyen</span></label>
+            <label style="cursor:pointer;"><input type="radio" name="note" value="A ameliorer" style="display:none;" onchange="highlightNote(this)"><span class="note-chip" style="padding:7px 14px;border-radius:6px;background:var(--s2);border:1px solid var(--border);font-size:13px;font-weight:500;color:var(--soft);display:inline-block;transition:all 0.15s;cursor:pointer;">🤔 A ameliorer</span></label>
+          </div>
+        </div>
+        <div style="margin-bottom:20px;">
+          <label style="display:block;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:7px;">Votre message</label>
+          <textarea name="message" rows="5" placeholder="Ce qui etait clair, ce qui ne l'etait pas, une erreur reperee, une idee d'amelioration..." required
+            style="width:100%;background:var(--s2);border:1px solid var(--border);border-radius:8px;padding:12px 14px;color:var(--txt);font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;line-height:1.6;resize:vertical;outline:none;transition:border-color 0.2s;min-height:120px;"
+            onfocus="this.style.borderColor='var(--violet)'" onblur="this.style.borderColor='var(--border)'"></textarea>
+        </div>
+        <input type="hidden" name="_subject" value="Feedback cours Aires 6eme">
+        <input type="hidden" name="_replyto" value="antoine.julien16@outlook.fr">
+        <button type="submit"
+          style="background:var(--violet-d);border:1px solid var(--violet-b);color:var(--violet);font-family:'Plus Jakarta Sans',sans-serif;font-size:13.5px;font-weight:700;letter-spacing:1px;padding:11px 28px;border-radius:8px;cursor:pointer;transition:all 0.2s;"
+          onmouseover="this.style.background='var(--violet-b)'" onmouseout="this.style.background='var(--violet-d)'">
+          Envoyer mon avis →
+        </button>
+        <div id="feedbackOk" style="display:none;margin-top:16px;background:var(--teal-d);border:1px solid var(--teal-b);border-radius:8px;padding:14px 18px;color:var(--teal);font-size:14px;font-weight:600;">
+          ✅ Merci ! Votre message a bien ete envoye a M. Julien.
+        </div>
+      </form>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// ─── CORRECTIONS ───
+function tc(id, btn) {
+  const p = document.getElementById(id);
+  p.classList.toggle('on');
+  btn.textContent = p.classList.contains('on') ? 'Masquer la correction' : 'Voir la correction';
+}
+
+// ─── SCROLL SPY ───
+const secs = document.querySelectorAll('.section');
+const nlinks = document.querySelectorAll('.nlink');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      nlinks.forEach(n => n.classList.remove('on'));
+      const a = document.querySelector('.nlink[href="#' + e.target.id + '"]');
+      if (a) a.classList.add('on');
+    }
+  });
+}, { rootMargin: '-30% 0px -60% 0px' });
+secs.forEach(s => obs.observe(s));
+
+// ─── ENTRAINEMENT ALEATOIRE ───
+let rType=null, rL=null, rl=null, rAns=null;
+
+function newRand() {
+  const types = ['rectangle','carre','conversion'];
+  rType = types[Math.floor(Math.random()*types.length)];
+  const d = document.getElementById('randDisplay');
+  const rc = document.getElementById('randCorr');
+  rc.classList.remove('on'); rc.innerHTML='';
+
+  if (rType === 'rectangle') {
+    rL = Math.floor(Math.random()*8)+2;
+    rl = Math.floor(Math.random()*6)+1;
+    rAns = rL * rl;
+    d.textContent = 'Aire d\'un rectangle : ' + rL + ' cm × ' + rl + ' cm = ?';
+  } else if (rType === 'carre') {
+    rL = Math.floor(Math.random()*8)+2;
+    rAns = rL * rL;
+    d.textContent = 'Aire d\'un carre de cote ' + rL + ' cm = ?';
+  } else {
+    const units = ['m² en dm²','dm² en cm²','cm² en dm²'];
+    const ut = units[Math.floor(Math.random()*units.length)];
+    rL = Math.floor(Math.random()*9)+1;
+    const from = ut.split(' en ')[0];
+    const to   = ut.split(' en ')[1];
+    // On descend vers une unité plus petite → × 100 ; on monte → ÷ 100
+    const multiply = (from==='m²' && to==='dm²') || (from==='dm²' && to==='cm²');
+    rAns = multiply ? rL * 100 : rL / 100;
+    const resUnit = to;
+    d.textContent = 'Convertis : ' + rL + ' ' + from + ' = ? ' + resUnit;
+    rType = 'conv_' + ut;
+  }
+}
+
+function showRandCorr() {
+  if (!rType) { newRand(); return; }
+  const el = document.getElementById('randCorr');
+  let html = '';
+  if (rType === 'rectangle') {
+    html = '<div class="cl2"><span class="cn2">Formule</span><span class="ce">L × l = ' + rL + ' × ' + rl + '</span></div>';
+    html += '<div class="cl2"><span class="cn2">Reponse</span><span class="ce" style="color:var(--teal);font-weight:600;">' + rAns + ' cm²</span></div>';
+  } else if (rType === 'carre') {
+    html = '<div class="cl2"><span class="cn2">Formule</span><span class="ce">c × c = ' + rL + ' × ' + rL + '</span></div>';
+    html += '<div class="cl2"><span class="cn2">Reponse</span><span class="ce" style="color:var(--teal);font-weight:600;">' + rAns + ' cm²</span></div>';
+  } else {
+    // Determine operator for display — use exact match to avoid substring collision
+    const convKey = rType.replace('conv_', '');
+    const isMultiply = convKey === 'm² en dm²' || convKey === 'dm² en cm²';
+    const op = isMultiply ? '× 100' : '÷ 100';
+    // Format result: if decimal, show with comma (French style)
+    const ansDisplay = Number.isInteger(rAns) ? rAns : rAns.toFixed(4).replace(/\.?0+$/, '').replace('.', ',');
+    const unitResult = convKey.split(' en ')[1];
+    html = '<div class="cl2"><span class="cn2">Operation</span><span class="ce">' + rL + ' ' + op + '</span></div>';
+    html += '<div class="cl2"><span class="cn2">Reponse</span><span class="ce" style="color:var(--teal);font-weight:600;">' + ansDisplay + ' ' + unitResult + '</span></div>';
+  }
+  el.innerHTML = html;
+  el.classList.add('on');
+}
+
+// ─── QUIZ ───
+const QD = [
+  {q:'Quelle est l\'aire d\'un rectangle de 6 cm × 4 cm ?', opts:['10 cm²','24 cm²','20 cm²','48 cm²'], ans:1},
+  {q:'Quelle est l\'aire d\'un carre de cote 5 cm ?', opts:['10 cm²','20 cm²','25 cm²','50 cm²'], ans:2},
+  {q:'1 m² est egal a combien de dm² ?', opts:['10 dm²','100 dm²','1 000 dm²','1 dm²'], ans:1},
+  {q:'Convertis 350 cm² en dm²', opts:['3 500 dm²','35 dm²','3,5 dm²','0,35 dm²'], ans:2},
+  {q:'L\'aire d\'un rectangle de 3 m × 2,5 m vaut :', opts:['5,5 m²','11 m²','7,5 m²','6 m²'], ans:2},
+  {q:'Une figure est composee d\'un rectangle (longueur 8 cm, largeur 3 cm) et d\'un carre de cote 3 cm colles ensemble. Quelle est son aire totale ?', opts:['24 cm²','33 cm²','48 cm²','27 cm²'], ans:1},
+  {q:'1 dm² = combien de cm² ?', opts:['10 cm²','100 cm²','1 000 cm²','1 cm²'], ans:1},
+  {q:'Convertis 2 m² en cm²', opts:['200 cm²','2 000 cm²','20 000 cm²','200 000 cm²'], ans:2},
+  {q:'Un carre a une aire de 49 cm². Quel est son cote ?', opts:['6 cm','7 cm','8 cm','9 cm'], ans:1},
+  {q:'Quelle unite est la plus adaptee pour l\'aire d\'une salle de classe ?', opts:['mm²','cm²','dm²','m²'], ans:3},
+];
+
+let UA = new Array(QD.length).fill(null), done = false;
+
+function buildQ() {
+  const c = document.getElementById('qcontainer');
+  c.innerHTML=''; UA=new Array(QD.length).fill(null); done=false;
+  document.getElementById('qresult').classList.remove('on');
+  document.getElementById('qsubmit').disabled=false;
+  QD.forEach((item,qi)=>{
+    const d=document.createElement('div');
+    d.className='qblk';
+    d.innerHTML='<div class="qtext">Q'+(qi+1)+'. <span class="qeq">'+item.q+'</span></div>';
+    const opts=document.createElement('div');
+    opts.className='qopts';
+    item.opts.forEach((o,oi)=>{
+      const b=document.createElement('button');
+      b.className='qopt'; b.textContent=o;
+      b.onclick=()=>{
+        if(done)return;
+        UA[qi]=oi;
+        opts.querySelectorAll('.qopt').forEach(x=>x.classList.remove('sel'));
+        b.classList.add('sel');
+      };
+      opts.appendChild(b);
+    });
+    d.appendChild(opts); c.appendChild(d);
+  });
+}
+
+function submitQ() {
+  if(done)return; done=true; let score=0;
+  QD.forEach((item,qi)=>{
+    const opts=document.querySelectorAll('#qcontainer .qblk')[qi].querySelectorAll('.qopt');
+    opts.forEach((b,oi)=>{
+      b.disabled=true;
+      if(oi===item.ans) b.classList.add('good');
+      else if(oi===UA[qi]) b.classList.add('bad');
+    });
+    if(UA[qi]===item.ans) score++;
+  });
+  const pct=Math.round(score/QD.length*100);
+  document.getElementById('rscore').textContent=score+' / '+QD.length;
+  document.getElementById('rscore').style.color=pct>=70?'var(--teal)':pct>=50?'var(--amber)':'var(--rose)';
+  document.getElementById('rbarfill').style.width=pct+'%';
+  document.getElementById('rbarfill').style.background=pct>=70?'var(--teal)':pct>=50?'var(--amber)':'var(--rose)';
+  document.getElementById('rmsg').textContent=
+    pct===100?'Score parfait. Les aires n\'ont plus de secrets pour toi !' :
+    pct>=80?'Tres bien ! Un ou deux points a consolider.' :
+    pct>=60?'Pas mal — relis les parties sur les conversions et les formules.' :
+    pct>=40?'Il faut retravailler le cours. Les formules et les conversions notamment.' :
+    'Relis le cours depuis le debut, etape par etape. Tu vas y arriver.';
+  const re=document.getElementById('qresult');
+  re.style.background=pct>=70?'var(--teal-d)':pct>=50?'var(--amber-d)':'var(--rose-d)';
+  re.style.border='1px solid '+(pct>=70?'var(--teal-b)':pct>=50?'var(--amber-b)':'var(--rose-b)');
+  re.classList.add('on');
+  document.getElementById('qsubmit').disabled=true;
+}
+
+function restartQ(){buildQ();}
+buildQ();
+
+// ─── FEEDBACK ───
+function highlightNote(radio) {
+  document.querySelectorAll('.note-chip').forEach(c => {
+    c.style.borderColor = 'var(--border)';
+    c.style.color = 'var(--soft)';
+    c.style.background = 'var(--s2)';
+  });
+  const chip = radio.nextElementSibling;
+  chip.style.borderColor = 'var(--violet-b)';
+  chip.style.color = 'var(--violet)';
+  chip.style.background = 'var(--violet-d)';
+}
+
+const feedbackForm = document.getElementById('feedbackForm');
+if (feedbackForm) {
+  feedbackForm.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const btn = feedbackForm.querySelector('button[type=submit]');
+    btn.textContent = 'Envoi en cours...';
+    btn.disabled = true;
+    try {
+      const res = await fetch(feedbackForm.action, {
+        method: 'POST', body: new FormData(feedbackForm), headers: {'Accept':'application/json'}
+      });
+      if (res.ok) {
+        feedbackForm.reset();
+        document.querySelectorAll('.note-chip').forEach(c => {
+          c.style.borderColor='var(--border)'; c.style.color='var(--soft)'; c.style.background='var(--s2)';
+        });
+        document.getElementById('feedbackOk').style.display='block';
+        btn.style.display='none';
+      } else { btn.textContent='Erreur — reessayez'; btn.disabled=false; }
+    } catch { btn.textContent='Erreur — reessayez'; btn.disabled=false; }
+  });
+}
+</script>
+</body>
+</html>
